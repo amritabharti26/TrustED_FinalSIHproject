@@ -1,0 +1,271 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(to right, #e3f2fd, #ffffff);
+  background-color: #f8fafc;
+  color: #222;
+  font-size: 16px;
+  line-height: 1.6;
+
+
+}
+
+/* Fixed Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f8f8f8;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-weight: bold;
+  font-size: 1.2em;
+  color: #060606;
+}
+
+.brand-subtitle {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 70%;
+}
+
+.nav-links-left,
+.nav-links-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: blue;
+  background-color: #e2e6ea;
+  border-radius: 4px;
+}
+#home-btn {
+  color: rgb(11, 11, 11);
+  border-radius: 4px;
+}
+#home-btn:hover{
+  background-color: #e8e8ea;
+  color: blue;
+}
+
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 100px 20px 40px;
+}
+
+
+/* Login Container */
+.login-container {
+  width: 100%;
+  max-width: 600px;
+  min-height: 200px; /* ⬅️ Increased height */
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.login-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly; /* ⬅️ spreads content vertically */
+  height: 100%;
+
+}
+
+h2 {
+  font-size: 20px ;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap:15px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 8px;
+  background-color: #fff;
+}
+
+.input-group i {
+  margin-right: 10px;
+  color: #007bff;
+  font-size: 1em;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  flex: 1;
+  padding: 8px;
+  font-size: 1em;
+  background: transparent;
+}
+
+.login-form button {
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background-color: #0056b3;
+}
+
+.extra-links,
+.signup-link {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 1em;
+}
+
+.extra-links a,
+.signup-link a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.extra-links a:hover,
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+/* Login button style */
+.nav-links a[href*="login"] {
+  background-color: #17a2b8;
+  color: white;
+  border: 1px solid #17a2b8;
+}
+
+.nav-links a[href*="login"]:hover {
+  background-color: #138496;
+}
+
+/* Sign Up button style */
+.nav-links a[href*="signup.html"] {
+  background-color: #ffc107;
+  color: #212529;
+  border: 1px solid #ffc107;
+}
+
+.nav-links a[href*="signup.html"]:hover {
+  background-color: #e0a800;
+}
+
+/* Styled button for Verify Certificate */
+#verify-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: normal;
+  text-decoration: none;
+  color: rgb(7, 7, 7);
+
+}
+
+#verify-btn :hover {
+  background-color: #e8e8ea;
+  color: blue;
+}
+
+/* Progress Bar */
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  border-bottom: 3px solid #ccc;
+  color: #777;
+  font-weight: bold;
+}
+
+.step.active {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .login-container {
+    margin: 20px;
+    padding: 20px;
+     min-height: auto;
+  }
+
+  .input-group {
+    flex-direction: row;
+  }
+
+  .input-group i {
+    font-size: 4em;
+  }
+}

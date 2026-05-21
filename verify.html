@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Verify Certificate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="verify.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img src="shield-icon.png" alt="Shield Icon" class="logo" />
+      <div class="brand-text">
+        <span class="brand-title">TrustEd</span>
+        <span class="brand-subtitle">Government of Jharkhand</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <div class="nav-links-left">
+        <a href="/" id="home-btn">Home</a>
+        <a href="about.html">About</a>
+        <a id="verify-btn" href="verify.html">Verify Certificate</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div class="nav-links-right">
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Verify Certificate</h1>
+    <p class="subtitle">Upload a certificate to verify its authenticity.</p>
+
+    <section class="upload-box">
+      <h2>Upload</h2>
+      <label class="drop-zone" for="fileInput">
+        <div class="icon">⬆️</div>
+        <p>Click to choose a file</p>
+        <span>PDF or image files are accepted</span>
+      </label>
+      <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg" hidden />
+      <button id="uploadBtn" class="submit-btn" disabled>Upload</button>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const resultEl = document.getElementById('result');
+    let selectedFile = null;
+    let lastCertificateId = null;
+
+    fileInput.addEventListener('change', (e) => {
+      selectedFile = e.target.files[0] || null;
+      uploadBtn.disabled = !selectedFile;
+      resultEl.textContent = selectedFile ? 'File selected: ' + selectedFile.name : '';
+      resultEl.classList.add('show');
+    });
+
+    async function uploadCertificate() {
+      if (!selectedFile) return;
+      const form = new FormData();
+      form.append('certificate', selectedFile);
+
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: form,
+          credentials: 'include', // send cookie JWT
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(text || 'Upload failed');
+        }
+        const data = await res.json();
+        lastCertificateId = data.certificateId;
+        resultEl.textContent = 'Uploaded. Certificate ID: ' + data.certificateId + '. Verifying...';
+        resultEl.classList.add('show');
+
+        // immediately request verification
+        const verifyRes = await fetch('/api/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ certificateId: lastCertificateId }),
+        });
+        const verifyData = await verifyRes.json();
+        if (!verifyRes.ok) throw new Error(verifyData?.message || 'Verification failed');
+
+        resultEl.textContent = 'Verification Result: ' + verifyData.status;
+      } catch (err) {
+        resultEl.textContent = 'Error: ' + err.message;
+      } finally {
+        resultEl.classList.add('show');
+      }
+    }
+
+    uploadBtn.addEventListener('click', uploadCertificate);
+  </script>
+  
+</body>
+</html>

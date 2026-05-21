@@ -1,0 +1,262 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+  padding-top: 100px; /* space for fixed navbar */
+
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8f8f8;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-weight: bold;
+  font-size: 1.2em;
+  color: #060606;
+}
+
+.brand-subtitle {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.project {
+  font-weight: bold;
+  font-size: 1.2em;
+  text-decoration: none;
+  color: #060606;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-between;
+  /* Push left and right sections apart */
+  align-items: center;
+  width: 70%;
+}
+
+.nav-links-left,
+.nav-links-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: blue;
+  background-color: #e2e6ea;
+  border-radius: 4px;
+}
+
+#home-btn {
+  color: rgb(11, 11, 11);
+  border-radius: 4px;
+}
+#home-btn:hover{
+  background-color: #e8e8ea;
+  color: blue;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    display: none;
+    width: 100%;
+    background-color: #f8f9fa;
+    padding: 10px 0;
+  }
+
+
+}
+
+/* Styled buttons for Login and Sign Up */
+.nav-links a[href*="login"],
+.nav-links a[href*="signup"] {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+/* Login button style */
+.nav-links a[href*="login"] {
+  background-color: #17a2b8;
+  color: white;
+  border: 1px solid #17a2b8;
+}
+
+.nav-links a[href*="login"]:hover {
+  background-color: #138496;
+}
+
+/* Sign Up button style */
+.nav-links a[href*="signup.html"] {
+  background-color: #ffc107;
+  color: #212529;
+  border: 1px solid #ffc107;
+}
+
+.nav-links a[href*="signup.html"]:hover {
+  background-color: #e0a800;
+}
+
+/* Styled button for Verify Certificate */
+#verify-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: normal;
+  text-decoration: none;
+  color: rgb(7, 7, 7);
+
+}
+
+#verify-btn :hover {
+  background-color: #e8e8ea;
+  color: blue;
+}
+
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+ text-align: center;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+/* Upload Box - Updated Style */
+/* Upload Box - Simple Rectangular Style */
+.upload-box {
+  margin-top: 2rem;
+  padding: 2rem;
+  background-color: #f0f8ff;
+  border-radius: 10px;
+  border: 1px solid #cce0ff;
+  text-align: center;
+}
+
+.upload-box h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #004080;
+}
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px dashed #0078D4;
+  border-radius: 10px;
+  padding: 2rem;
+  cursor: pointer;
+  background-color: #ffffff;
+  transition: background-color 0.3s, border-color 0.3s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.drop-zone:hover {
+  background-color: #e6f2ff;
+  border-color: #005a9e;
+}
+
+.drop-zone .icon {
+  font-size: 2.5rem;
+  color: #0078D4;
+}
+
+.drop-zone p {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #004080;
+}
+
+.drop-zone span {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Upload Button */
+#uploadBtn {
+  margin-top: 20px;
+  background: #0078D4;
+  color: white;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+  display: inline-block;
+}
+
+#uploadBtn:disabled {
+  background: #a0c4e8;
+  cursor: not-allowed;
+}
+
+#uploadBtn:hover:not(:disabled) {
+  background: #005a9e;
+}

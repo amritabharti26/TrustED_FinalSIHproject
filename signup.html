@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+ <section>
+        <header class="navbar">
+            <div class="brand">
+                <img src="shield-icon.png" alt="Shield Icon" class="logo">
+                <div class="brand-text">
+                    <span class="brand-title">TrustEd</span>
+                    <span class="brand-subtitle">Government of Jharkhand</span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <div class="nav-links-left">
+                    <a href="/" id="home-btn">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="verify.html">Verify Certificate</a>
+                    <a href="admin.html">Admin Panel</a>
+                </div>
+
+                <div class="nav-links-right">
+                    <a href="login.html">Login</a>
+                    <a href="signup.html">Sign Up</a>
+                </div>
+            </nav>
+        </header>
+
+
+
+<div class="page-center">
+    <div class="signup-container">
+        <!-- Progress Indicator -->
+        <div class="progress-bar">
+            <div class="step active">Step 1</div>
+            <div class="step">Step 2</div>
+        </div>
+
+        <h2>Create Account</h2>
+
+        <form action="/send-otp" method="POST" class="signup-form">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="fullname" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" name="phone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-user-tag"></i>
+                <select name="account_type" required>
+                    <option value="">Select account type</option>
+                    <option value="individual">Individual/Employer</option>
+                    <option value="institution">Institution</option>
+                    <option value="admin">Government Admin</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Create a password" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="confirm_password" placeholder="Confirm your password" required>
+            </div>
+
+            <button type="submit">Send OTP</button>
+
+            <p class="login-link">Already have an account? <a href="login.html">Sign in</a></p>
+        </form>
+    </div>
+</div>
+
+
+</body>
+
+</html>
